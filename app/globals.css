@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 30% 98%;
+    --foreground: 30 15% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 15% 12%;
+    --primary: 28 45% 30%;
+    --primary-foreground: 40 30% 97%;
+    --secondary: 35 30% 92%;
+    --secondary-foreground: 30 15% 15%;
+    --muted: 35 20% 94%;
+    --muted-foreground: 30 10% 40%;
+    --accent: 42 55% 50%;
+    --accent-foreground: 40 30% 98%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 40 30% 98%;
+    --border: 35 15% 88%;
+    --input: 35 15% 86%;
+    --ring: 28 45% 30%;
+    --chart-1: 28 45% 45%;
+    --chart-2: 175 40% 35%;
+    --chart-3: 42 55% 50%;
+    --chart-4: 220 50% 45%;
+    --chart-5: 280 40% 50%;
+    --radius: 0.375rem;
+
+    --gold: 42 55% 50%;
+    --gold-light: 42 60% 70%;
+    --burgundy: 28 45% 30%;
+    --deep-burgundy: 28 55% 18%;
+    --stone: 35 12% 45%;
+    --cream: 40 35% 96%;
+    --sage: 90 18% 45%;
+  }
+
+  .dark {
+    --background: 30 20% 8%;
+    --foreground: 40 25% 92%;
+    --card: 30 18% 12%;
+    --card-foreground: 40 25% 92%;
+    --popover: 30 18% 12%;
+    --popover-foreground: 40 25% 92%;
+    --primary: 355 55% 45%;
+    --primary-foreground: 40 30% 97%;
+    --secondary: 30 15% 18%;
+    --secondary-foreground: 40 25% 92%;
+    --muted: 30 15% 16%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 38 50% 50%;
+    --accent-foreground: 40 30% 98%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 40 30% 98%;
+    --border: 30 15% 22%;
+    --input: 30 15% 20%;
+    --ring: 355 55% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .font-serif {
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .font-sans {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+  }
+  .container-parish {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .prose-parish {
+    @apply max-w-none text-sm;
+  }
+  .prose-parish h2 {
+    @apply font-serif font-bold text-foreground;
+  }
+  .prose-parish p {
+    @apply text-foreground/80 leading-relaxed;
+  }
+  .prose-parish ul {
+    @apply list-disc pl-4 space-y-1 text-foreground/80;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--stone));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
